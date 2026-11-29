@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090914"><title>NFT GARANT — Marketplace</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#090914;--panel:#121222;--panel2:#19192c;--line:#292943;--muted:#9292ae;--text:#f7f6ff;--purple:#9467ff;--blue:#438bff;--green:#65e3ad;--red:#ff7187}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25204d 0,transparent 45%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-width:520px;margin:auto;min-height:100dvh;padding:0 16px 104px}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 15px;position:sticky;top:0;background:#090914ed;backdrop-filter:blur(18px);z-index:5}.brand{font-weight:950;letter-spacing:1.3px;font-size:18px}.brand b{color:#a98aff}.topright{display:flex;gap:8px;align-items:center}.balance-chip,.avatar{background:#19182c;border:1px solid #393451;border-radius:30px;padding:8px 11px;font-size:12px}.balance-chip b{color:#d1baff}.avatar{width:36px;height:36px;padding:0;display:grid;place-items:center;font-weight:800}.hero{padding:20px 18px;border:1px solid #51428b;border-radius:23px;background:linear-gradient(125deg,#24164d,#27266a 55%,#12345e);box-shadow:0 18px 55px #17104466;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:17px;top:4px;font-size:90px;color:#ffffff12}.eyebrow{color:#c9baff;text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:800}.hero h1{font-size:26px;line-height:1.15;margin:10px 0 7px;max-width:290px}.hero p{margin:0;color:#d2cbed;font-size:12px;max-width:290px}.hero-actions{display:flex;gap:9px;margin-top:18px}.btn{min-height:44px;border-radius:13px;padding:0 15px;font-weight:800;background:linear-gradient(100deg,var(--purple),var(--blue));box-shadow:0 8px 25px #7050df35}.btn.ghost{background:#ffffff12;border:1px solid #ffffff2b;box-shadow:none}.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h2{font-size:17px;margin:0}.sub{font-size:11px;color:var(--muted)}.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.filters button{white-space:nowrap;background:#171729;border:1px solid var(--line);padding:8px 13px;border-radius:20px;color:#bdbbd0;font-size:11px}.filters button.active{background:#34265f;border-color:#8d6cff;color:white}.search{display:flex;gap:8px;margin:5px 0 13px}.field{width:100%;background:#0e0e1a;border:1px solid #33334d;color:white;border-radius:12px;padding:12px 13px;outline:none;min-height:44px}.field:focus{border-color:#9775ff}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.listing{background:linear-gradient(160deg,#19192b,#11111d);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}.art{height:148px;display:grid;place-items:center;font-size:56px;position:relative;background:radial-gradient(circle at 30% 25%,#6651a8,#29234d 55%,#111827)}.art.a2{background:radial-gradient(circle at 70% 25%,#4c8b9b,#1c3853 58%,#101522)}.art.a3{background:radial-gradient(circle at 50% 30%,#9a6a77,#4b274e 55%,#151322)}.art.a4{background:radial-gradient(circle at 50% 30%,#9c8750,#4c3b28 55%,#16151c)}.art.a5{background:radial-gradient(circle at 50% 30%,#4c7d66,#1d453e 55%,#101b1c)}.art.a6{background:radial-gradient(circle at 50% 30%,#5c66a7,#2c2d61 55%,#121324)}.tag{position:absolute;top:9px;left:9px;background:#090914b8;border:1px solid #ffffff22;border-radius:20px;padding:5px 8px;font-size:9px}.heart{position:absolute;right:8px;top:7px;background:#090914b8;border:1px solid #ffffff22;width:29px;height:29px;border-radius:50%;font-size:15px}.heart.on{color:#ff7893}.listing-body{padding:11px}.listing-title{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.creator{font-size:10px;color:var(--muted);margin-top:3px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:4px}.price{font-weight:900;font-size:13px}.price small{color:#bca8ff;font-weight:700}.open-card{background:#24223a;border:1px solid #393650;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:800}.balance-card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}.balance-number{font-size:31px;font-weight:950;margin:8px 0}.balance-number span{color:#c0a5ff}.muted{color:var(--muted)}.form-row{margin:11px 0}.form-row label{display:block;font-size:11px;color:#b6b4cb;margin:0 0 6px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#10101def;backdrop-filter:blur(18px);border-top:1px solid #29293d;padding:9px max(12px,calc((100vw - 500px)/2)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}.nav button{background:none;color:#8f8da7;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:62px}.nav button span{font-size:19px}.nav button.active{color:#c6aaff}.screen{display:none}.screen.active{display:block}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.list-row{padding:12px 0;border-bottom:1px solid #29293d}.list-row:last-child{border:0}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#27233e;color:#c8b7ff}.notice{font-size:11px;color:#aaa8c0;line-height:1.5;margin-top:12px}.toast{position:fixed;z-index:20;bottom:90px;left:50%;transform:translateX(-50%);background:#25243a;border:1px solid #575070;border-radius:12px;padding:11px 15px;max-width:90%;display:none;box-shadow:0 10px 30px #0008}.empty{text-align:center;padding:28px 10px;color:var(--muted)}.modal{position:fixed;inset:0;background:#000a;z-index:15;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{width:min(520px,100%);background:#141422;border:1px solid #38364f;border-radius:23px 23px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:85dvh;overflow:auto}.sheet .art{height:190px;border-radius:15px;margin-bottom:16px}.admin-lock{background:#201c36;border:1px solid #57447e;border-radius:12px;padding:12px;font-size:11px;color:#c9baff}.danger{background:#482333}.smallbtn{padding:8px 10px;border-radius:9px;background:#28253e;font-size:10px}.divider{height:1px;background:#29293d;margin:14px 0}
+@media(min-width:520px){.app{padding-left:20px;padding-right:20px}.art{height:165px}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand">NFT <b>GARANT</b></div><div class="topright"><div class="balance-chip">⭐ <b id="topBalance">0</b></div><div class="avatar" id="avatar">U</div></div></header>
+<section id="market" class="screen active">
+ <div class="hero"><div class="eyebrow">NFT GARANT MARKETPLACE</div><h1>Collectibles uchun ishonchli vitrina</h1><p>Telegram Gift kolleksiyalarini ko‘ring, e’lonlarni kuzating va ariza yuboring.</p><div class="hero-actions"><button class="btn" onclick="scrollMarket()">Marketplace’ni ko‘rish</button><button class="btn ghost" onclick="go('promo')">Promo-kod</button></div></div>
+ <div class="section-head"><h2>Marketplace</h2><span class="sub" id="resultCount">6 ta e’lon</span></div>
+ <div class="search"><input class="field" id="search" placeholder="🔎 Gift yoki kolleksiya qidirish..." oninput="renderMarket()"></div>
+ <div class="filters" id="filters"><button class="active" data-cat="Barchasi">Barchasi</button><button data-cat="Limited">Limited</button><button data-cat="Rare">Rare</button><button data-cat="Common">Common</button><button data-cat="Yangi">Yangi</button></div>
+ <div class="grid" id="marketGrid"></div>
+ <div class="notice">Eslatma: hozirgi e’lonlar namuna ma’lumotlari. Bu demo versiyada haqiqiy NFT transferi yoki to‘lov bajarilmaydi.</div>
+</section>
+<section id="promo" class="screen">
+ <div class="section-head"><h2>⭐ Bonus balans</h2><span class="pill">Virtual bonus</span></div>
+ <div class="balance-card"><div class="muted">Sizning bonus Stars balansingiz</div><div class="balance-number">⭐ <span id="bigBalance">0</span></div><div class="muted" style="font-size:11px">Bonuslar faqat NFT Garant demo ichida hisoblanadi.</div></div>
+ <div class="panel"><h3 style="margin:0 0 8px">🎁 Promo-kod faollashtirish</h3><div class="muted" style="font-size:11px">Admin bergan promo-kodni kiriting.</div><div class="form-row"><input class="field" id="promoCode" placeholder="MASALAN: GARANT50"></div><button class="btn" style="width:100%" onclick="redeem()">Bonusni olish</button></div>
+ <div class="panel"><h3 style="margin:0 0 8px">Bonuslar tarixi</h3><div id="bonusHistory" class="muted">Hozircha tarix yo‘q.</div></div>
+</section>
+<section id="sell" class="screen">
+ <div class="section-head"><h2>Gift sotish</h2><span class="pill">Ariza</span></div>
+ <div class="panel"><h3 style="margin:0 0 7px">Yangi sotuv arizasi</h3><p class="muted" style="font-size:11px">Gift ma’lumotlarini yuboring. Admin siz bilan Telegram orqali bog‘lanishi mumkin.</p>
+ <div class="form-row"><label>Gift nomi</label><input class="field" id="giftName" placeholder="Masalan: Plush Pepe"></div>
+ <div class="form-row"><label>Narx turi</label><select class="field" id="priceType"><option>TON</option><option>Telegram Stars</option></select></div>
+ <div class="form-row"><label>So‘ralayotgan narx</label><input class="field" id="giftPrice" type="number" min="1" placeholder="Narx"></div>
+ <div class="form-row"><label>Qo‘shimcha ma’lumot</label><textarea class="field" id="giftNote" rows="3" placeholder="Gift haqida qisqacha..."></textarea></div>
+ <button class="btn" style="width:100%" onclick="submitListing()">Ariza yuborish</button>
+ <div class="notice">Demo rejimda ariza ushbu qurilmada saqlanadi. Haqiqiy yuborish uchun bot backend integratsiyasi kerak.</div></div>
+ <div class="panel"><h3 style="margin:0 0 8px">Mening arizalarim</h3><div id="myListings" class="muted">Arizalar yo‘q.</div></div>
+</section>
+<section id="profile" class="screen">
+ <div class="section-head"><h2>Profil</h2><span class="pill">NFT Garant</span></div>
+ <div class="panel"><div class="row"><div><div class="muted">Telegram foydalanuvchisi</div><b id="profileName">Demo foydalanuvchi</b></div><div class="avatar" id="profileAvatar">U</div></div><div class="divider"></div><div class="row"><span class="muted">Bonus balans</span><b>⭐ <span id="profileBalance">0</span></b></div><div class="row" style="margin-top:13px"><span class="muted">Foydalanuvchi ID</span><span id="profileId" class="sub">Demo</span></div></div>
+ <div class="panel"><h3 style="margin:0 0 8px">Xavfsizlik</h3><p class="notice">Admin hech qachon Telegram login kodi yoki parolingizni so‘ramaydi. Gift’ni yuborishdan oldin qabul qiluvchi va kelishuv shartlarini mustaqil tekshiring.</p></div>
+</section>
+<section id="admin" class="screen">
+ <div class="section-head"><h2>Admin boshqaruvi</h2><span class="pill">Admin</span></div>
+ <div class="panel"><div id="adminLogin"><div class="admin-lock">Demo panel. Haqiqiy versiyada admin huquqi serverda tekshirilishi shart.</div><div class="form-row"><label>Admin PIN</label><input class="field" id="adminPin" type="password" placeholder="Demo PIN"></div><button class="btn" style="width:100%" onclick="adminSignIn()">Kirish</button></div>
+ <div id="adminDash" style="display:none">
+ <h3>Promo-kod yaratish</h3>
+ <div class="form-row"><label>Kod nomi</label><input class="field" id="newCode" placeholder="GARANT100"></div>
+ <div class="form-row"><label>Bonus miqdori</label><input class="field" id="newAmount" type="number" min="1" placeholder="100"></div>
+ <div class="form-row"><label>Umumiy foydalanish limiti</label><input class="field" id="newLimit" type="number" min="1" placeholder="100"></div>
+ <div class="form-row"><label>Amal qilish muddati</label><input class="field" id="newExpiry" type="date"></div>
+ <button class="btn" style="width:100%" onclick="createPromo()">+ Promo-kod yaratish</button>
+ <div class="divider"></div><h3>Promo-kodlar</h3><div id="adminPromos"></div>
+ <div class="divider"></div><h3>Marketplace e’lonlari</h3><div id="adminListings"></div>
+ <div class="divider"></div><h3>Arizalar</h3><div id="adminRequests"></div>
+ <button class="btn ghost" style="width:100%;margin-top:15px" onclick="adminSignOut()">Chiqish</button>
+ </div></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-go="market"><span>⌂</span>Bozor</button><button data-go="promo"><span>⭐</span>Bonus</button><button data-go="sell"><span>＋</span>Sotish</button><button data-go="profile"><span>◉</span>Profil</button><button data-go="admin"><span>⚙</span>Admin</button>
+</nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="sheet" id="detailSheet"></div></div>
+<script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const tgUser=tg?.initDataUnsafe?.user;
+const uid=String(tgUser?.id||'demo-local-user');
+const name=tgUser?.first_name||'Demo foydalanuvchi';
+document.getElementById('avatar').textContent=(name[0]||'U').toUpperCase();
+document.getElementById('profileAvatar').textContent=(name[0]||'U').toUpperCase();
+document.getElementById('profileName').textContent=name;
+document.getElementById('profileId').textContent=tgUser?.id||'Demo rejim';
+const $=id=>document.getElementById(id);
+const db={
+ get(k,d){try{return JSON.parse(localStorage.getItem('ng_'+k))??d}catch{return d}},
+ set(k,v){localStorage.setItem('ng_'+k,JSON.stringify(v))}
+};
+let balances=db.get('balances',{});
+let promos=db.get('promos',[
+ {code:'WELCOME25',amount:25,limit:100,used:0,expiry:''},
+ {code:'GARANT50',amount:50,limit:50,used:0,expiry:''}
+]);
+let redeemed=db.get('redeemed',[]);
+let history=db.get('history',[]);
+let requests=db.get('requests',[]);
+let listings=db.get('listings',[
+ {id:1,name:'Plush Pepe',creator:'@sample_collection',price:'12',unit:'TON',cat:'Rare',emoji:'🐸',art:'a1',desc:'Namuna collectible gift e’loni. Sotuvchi ma’lumotlari tasdiqlanmagan.'},
+ {id:2,name:'Durov’s Cap',creator:'@sample_collection',price:'8',unit:'TON',cat:'Limited',emoji:'🧢',art:'a2',desc:'Namuna collectible gift e’loni. Sotuvchi ma’lumotlari tasdiqlanmagan.'},
+ {id:3,name:'Heart Locket',creator:'@sample_collection',price:'950',unit:'Stars',cat:'Common',emoji:'💜',art:'a3',desc:'Namuna collectible gift e’loni. Sotuvchi ma’lumotlari tasdiqlanmagan.'},
+ {id:4,name:'Golden Duck',creator:'@sample_collection',price:'25',unit:'TON',cat:'Rare',emoji:'🦆',art:'a4',desc:'Namuna collectible gift e’loni. Sotuvchi ma’lumotlari tasdiqlanmagan.'},
+ {id:5,name:'Jelly Bunny',creator:'@sample_collection',price:'620',unit:'Stars',cat:'Yangi',emoji:'🐰',art:'a5',desc:'Namuna collectible gift e’loni. Sotuvchi ma’lumotlari tasdiqlanmagan.'},
+ {id:6,name:'Magic Potion',creator:'@sample_collection',price:'5',unit:'TON',cat:'Limited',emoji:'🧪',art:'a6',desc:'Namuna collectible gift e’loni. Sotuvchi ma’lumotlari tasdiqlanmagan.'}
+]);
+let favorites=db.get('favorites',[]);
+let activeCat='Barchasi',isAdmin=false;
+function persist(){db.set('balances',balances);db.set('promos',promos);db.set('redeemed',redeemed);db.set('history',history);db.set('requests',requests);db.set('listings',listings);db.set('favorites',favorites)}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2600)}
+function balance(){return balances[uid]||0}
+function updateBalances(){$('topBalance').textContent=balance();$('bigBalance').textContent=balance();$('profileBalance').textContent=balance()}
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.go===id));if(id==='promo')renderHistory();if(id==='sell')renderRequests();if(id==='admin'&&isAdmin)renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{activeCat=b.dataset.cat;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));renderMarket()}));
+function scrollMarket(){document.querySelector('.section-head').scrollIntoView({behavior:'smooth'})}
+function renderMarket(){let q=$('search').value.toLowerCase();let arr=listings.filter(x=>(activeCat==='Barchasi'||x.cat===activeCat)&&(x.name+' '+x.creator).toLowerCase().includes(q));$('resultCount').textContent=arr.length+' ta e’lon';$('marketGrid').innerHTML=arr.map(x=>`<article class="listing"><div class="art ${x.art}"><span class="tag">${x.cat}</span><button class="heart ${favorites.includes(x.id)?'on':''}" onclick="toggleFav(${x.id},event)">${favorites.includes(x.id)?'♥':'♡'}</button>${x.emoji}</div><div class="listing-body"><div class="listing-title">${esc(x.name)}</div><div class="creator">${esc(x.creator)}</div><div class="price-row"><div class="price">${esc(x.price)} <small>${x.unit==='TON'?'TON':'⭐'}</small></div><button class="open-card" onclick="openDetail(${x.id})">Ko‘rish</button></div></div></article>`).join('')||'<div class="empty" style="grid-column:1/-1">E’lon topilmadi.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleFav(id,e){e.stopPropagation();favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];persist();renderMarket()}
+function openDetail(id){let x=listings.find(y=>y.id===id);if(!x)return;$('detailSheet').innerHTML=`<div class="art ${x.art}">${x.emoji}</div><div class="row"><h2 style="margin:0">${esc(x.name)}</h2><span class="pill">${x.cat}</span></div><p class="muted">${esc(x.creator)}</p><p>${esc(x.desc)}</p><div class="balance-card"><div class="muted">E’lon narxi</div><div class="balance-number">${esc(x.price)} <span style="font-size:17px">${x.unit==='TON'?'TON':'⭐'}</span></div></div><p class="notice">Bu namuna e’lon. Savdo yoki NFT transferi bajarilmaydi.</p><button class="btn" style="width:100%" onclick="closeDetail();go('sell');$('giftName').value='${esc(x.name)}'">Sotuv bo‘yicha ariza</button><button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeDetail()">Yopish</button>`;$('detailModal').classList.add('show')}
+function closeDetail(){$('detailModal').classList.remove('show')}
+function redeem(){let code=$('promoCode').value.trim().toUpperCase(),p=promos.find(x=>x.code===code);if(!code)return toast('Promo-kodni kiriting.');if(!p)return toast('Promo-kod topilmadi.');if(p.expiry&&new Date(p.expiry+'T23:59:59')<new Date())return toast('Promo-kod muddati tugagan.');if(p.used>=p.limit)return toast('Promo-kod limiti tugagan.');if(redeemed.some(x=>x.code===code&&x.uid===uid))return toast('Bu koddan oldin foydalangansiz.');p.used++;balances[uid]=balance()+p.amount;redeemed.push({code,uid,amount:p.amount,date:new Date().toISOString()});history.push({uid,code,amount:p.amount,date:new Date().toISOString()});persist();updateBalances();renderHistory();$('promoCode').value='';toast('Tabriklaymiz! +'+p.amount+' bonus ⭐');tg?.HapticFeedback?.notificationOccurred('success')}
+function renderHistory(){let arr=history.filter(x=>x.uid===uid).reverse();$('bonusHistory').innerHTML=arr.length?arr.map(x=>`<div class="list-row row"><span>${esc(x.code)}<br><small class="muted">${new Date(x.date).toLocaleDateString('uz-UZ')}</small></span><b style="color:var(--green)">+${x.amount} ⭐</b></div>`).join(''):'Hozircha tarix yo‘q.'}
+function submitListing(){let n=$('giftName').value.trim(),p=Number($('giftPrice').value);if(!n||p<=0)return toast('Gift nomi va narxini kiriting.');requests.push({id:Date.now(),uid,name:n,price:p,unit:$('priceType').value,note:$('giftNote').value.trim(),status:'Yangi',date:new Date().toISOString()});persist();$('giftName').value='';$('giftPrice').value='';$('giftNote').value='';renderRequests();toast('Demo ariza saqlandi.');}
+function renderRequests(){let mine=requests.filter(x=>x.uid===uid).reverse();$('myListings').innerHTML=mine.length?mine.map(x=>`<div class="list-row row"><span><b>${esc(x.name)}</b><br><small class="muted">${x.price} ${x.unit} · ${new Date(x.date).toLocaleDateString('uz-UZ')}</small></span><span class="pill">${x.status}</span></div>`).join(''):'Arizalar yo‘q.'}
+function adminSignIn(){if($('adminPin').value==='2468'){isAdmin=true;$('adminLogin').style.display='none';$('adminDash').style.display='block';renderAdmin();toast('Demo admin rejimi ochildi.')}else toast('PIN noto‘g‘ri.')}
+function adminSignOut(){isAdmin=false;$('adminLogin').style.display='block';$('adminDash').style.display='none';$('adminPin').value=''}
+function createPromo(){let code=$('newCode').value.trim().toUpperCase(),amount=Number($('newAmount').value),limit=Number($('newLimit').value),expiry=$('newExpiry').value;if(!/^[A-Z0-9_-]{3,30}$/.test(code)||amount<1||limit<1)return toast('Maydonlarni to‘g‘ri to‘ldiring.');if(promos.some(x=>x.code===code))return toast('Bu kod mavjud.');promos.push({code,amount,limit,used:0,expiry});persist();renderAdmin();$('newCode').value='';$('newAmount').value='';$('newLimit').value='';$('newExpiry').value='';toast('Promo-kod yaratildi.')}
+function deletePromo(i){if(confirm('Promo-kodni o‘chirasizmi?')){promos.splice(i,1);persist();renderAdmin()}}
+function renderAdmin(){if(!isAdmin)return;$('adminPromos').innerHTML=promos.length?promos.map((p,i)=>`<div class="list-row row"><span><b>${esc(p.code)}</b><br><small class="muted">${p.amount} ⭐ · ${p.used}/${p.limit} ishlatilgan · ${p.expiry||'Muddatsiz'}</small></span><button class="smallbtn danger" onclick="deletePromo(${i})">O‘chirish</button></div>`).join(''):'Promo-kod yo‘q';$('adminListings').innerHTML=listings.map(x=>`<div class="list-row row"><span>${esc(x.name)}<br><small class="muted">${x.price} ${x.unit}</small></span><span class="pill">${x.cat}</span></div>`).join('');$('adminRequests').innerHTML=requests.length?requests.slice().reverse().map(x=>`<div class="list-row"><div class="row"><b>${esc(x.name)}</b><span class="pill">${x.status}</span></div><small class="muted">${esc(x.uid)} · ${x.price} ${x.unit}</small><div class="row" style="margin-top:8px"><button class="smallbtn" onclick="setStatus(${x.id},'Ko‘rib chiqilmoqda')">Ko‘rib chiqish</button><button class="smallbtn" onclick="setStatus(${x.id},'Yakunlandi')">Yakunlash</button></div></div>`).join(''):'Arizalar yo‘q.'}
+function setStatus(id,s){let x=requests.find(y=>y.id===id);if(x){x.status=s;persist();renderAdmin();renderRequests()}}
+updateBalances();renderMarket();renderHistory();renderRequests();
+</script></body></html>
